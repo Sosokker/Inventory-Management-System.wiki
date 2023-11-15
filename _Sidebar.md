@@ -8,4 +8,4 @@
 [requirements]: https://github.com/TurTaskProject/TurTaskWeb/wiki/Requirements
 [projectdevelopment]: https://github.com/Sosokker/Inventory-Management-System/wiki/Project-Development
 
-[dbdesign]: https://github.com/TurTaskProject/TurTaskWeb/wiki/Product-Development
+[dbdesign]: https://github.com/Sosokker/Inventory-Management-System/wiki/Database-Design
