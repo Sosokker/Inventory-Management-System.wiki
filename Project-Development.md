@@ -2,7 +2,7 @@
 
 ### Business selection and analysis
 
-Retail Businesses that need to use warehouses and only sell online, such as
+Wholesale Businesses that need to use warehouses and only sell online, such as
  - [HasunDriedSeafood](https://www.facebook.com/HasunDriedSeafood/)
  - [Pimrypie](https://www.facebook.com/profile.php?id=100064423222638)
 
