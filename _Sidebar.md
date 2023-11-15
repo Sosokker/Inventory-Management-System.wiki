@@ -6,6 +6,6 @@
 * [Database Design][dbdesign]
 
 [requirements]: https://github.com/TurTaskProject/TurTaskWeb/wiki/Requirements
-[projectdevelopment]: https://github.com/TurTaskProject/TurTaskWeb/wiki/Product-Development
+[projectdevelopment]: https://github.com/Sosokker/Inventory-Management-System/wiki/Project-Development
 
 [dbdesign]: https://github.com/TurTaskProject/TurTaskWeb/wiki/Product-Development
