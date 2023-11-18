@@ -6,6 +6,28 @@ We will provide both Django (Python) query and SQL syntax query.
 
 ---
 
+**`NOTE:`** In Django, when we migrate the model, Django will auto create table name `myappname_modelname` for example:
+
+App name is `inventory`
+```python
+class Warehouse(models.Model):
+    # ... fields for Warehouse ...
+
+class Inventory(models.Model):
+    warehouse = models.ForeignKey(Warehouse, on_delete=models.CASCADE)
+```
+
+Tables in database will be
+
+```
+inventory_warehouse
+inventory_inventory
+```
+
+so you will see that every SQL query is inventory_<modelname> because we assume that our app name is `inventory` 
+
+---
+
 ### Inventory Management
 > Efficient tracking of stock levels, reordering processes, and preventing stockouts require real-time data on inventory are crucial for streamlined operations
 
