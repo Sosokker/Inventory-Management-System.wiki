@@ -2,6 +2,8 @@
 
 We are using Django ORM with PostgreSQL so here are our examples of queries according to business activities.
 
+We will provide both Django (Python) query and SQL syntax query.
+
 ---
 
 ### Inventory Management
