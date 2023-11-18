@@ -7,24 +7,28 @@ We are using Django ORM with PostgreSQL so here are our examples of queries acco
 ### Inventory Management
 > Efficient tracking of stock levels, reordering processes, and preventing stockouts require real-time data on inventory are crucial for streamlined operations
 
-1. List all items with some number of stock
+1. Retrieve all items in a specific warehouse with their current stock percentage
 ```SQL
-SELECT * FROM Item WHERE quantity < <some number>;
+
+```
+```python
+items_in_warehouse = Item.objects.filter(inventory__warehouse__name='WarehouseName')
 ```
 
-2. Update current stock after a new supply arrives
+2.  Find items with specific stock numbers in any warehouse
 ```SQL
-UPDATE Inventory SET current_stock = current_stock + <quantity_received> WHERE inventory_id = <inventory_id>;
+
+```
+```python
+low_stock_items = Item.objects.filter(quantity__lt=F('inventory__min_stock'))
 ```
 
-3. Retrieve the total value of the current inventory
+3. Retrieve all warehouses with freezer facilities
 ```SQL
-SELECT * FROM Item WHERE quantity < 100;
-```
 
-4. Display items with their respective inventory details
-```SQL
-SELECT * FROM Item WHERE quantity < 100;
+```
+```python
+
 ```
 
 ---
@@ -32,28 +36,28 @@ SELECT * FROM Item WHERE quantity < 100;
 ### Order Processing
 > From order placement to fulfillment, data on product availability, location in the warehouse, and shipping details is essential for timely and accurate order processing
 
-5. List items available for ordering (quantity > 0)
+4. Retrieve all orders with customer information and ordered item details
 ```SQL
-SELECT * FROM Item WHERE quantity > 0;
+
+```
+```python
+orders_info = Order.objects.select_related('customer', 'item')
 ```
 
-6. Retrieve order details with product availability:
+5. Find orders placed in the last 7 days
 ```SQL
-SELECT o.*, i.quantity AS available_quantity
-FROM Order o
-INNER JOIN Item i ON o.item_id = i.item_id;
+
+```
+```python
+recent_orders = Order.objects.filter(order_date__gte=timezone.now() - timedelta(days=7))
 ```
 
-7. Update order status after fulfillment
+6.  Retrieve total quantity of items ordered by a specific customer
 ```SQL
-UPDATE Order SET status = 'Fulfilled' WHERE order_id = <order_id>;
-```
 
-8. Display order details with shipping information
-```SQL
-SELECT o.*, s.shipping_details
-FROM Order o
-INNER JOIN Shipping s ON o.order_id = s.order_id;
+```
+```python
+total_quantity_ordered = Order.objects.filter(customer__name='CustomerName').aggregate(total_quantity=Sum('quantity'))
 ```
 
 ---
@@ -61,40 +65,53 @@ INNER JOIN Shipping s ON o.order_id = s.order_id;
 ### Shipping and Logistics
 > Tracking shipments, optimizing routes, and ensuring timely delivery rely on data related to order status, warehouse location, and logistics information
 
-9. Track shipments for a specific order
+7. Retrieve all transfers with warehouse details and transferred item information
 ```SQL
-SELECT s.*
-FROM Shipping s
-INNER JOIN Order o ON s.order_id = o.order_id
-WHERE o.order_id = <order_id>;
 
 ```
-
-10. Optimize route by considering warehouse locations
-```SQL
-SELECT w.name, w.address
-FROM Warehouse w
-ORDER BY (SELECT COUNT(*) FROM Order WHERE destination_warehouse_id = w.warehouse_id) DESC;
-
+```python
+transfer_info = Transfer.objects.select_related('from_warehouse', 'to_warehouse', 'item')
 ```
 
-11. Ensure timely delivery by identifying delayed shipments
+8. Find all transfers initiated in the last 14 days
 ```SQL
-SELECT o.*, s.shipping_status
-FROM Order o
-INNER JOIN Shipping s ON o.order_id = s.order_id
-WHERE s.expected_delivery_date < CURRENT_DATE AND s.shipping_status != 'Delivered';
+
+```
+```python
+recent_transfers = Transfer.objects.filter(from_date_timestamp__gte=timezone.now() - timedelta(days=14))
 ```
 
----
+9. Retrieve the quantity of a specific item transferred between two warehouses
+```SQL
+
+```
+```python
+transfer_quantity = Transfer.objects.filter(item__name='ItemName', from_warehouse__name='FromWarehouse', to_warehouse__name='ToWarehouse').aggregate(total_quantity=Sum('quantity'))
+```
 
 ### Business Intelligence
 > Operational improvements relies on collecting and processing various data sets
 
-12. Analyze monthly order trends
+10. Retrieve the average weight of items in each category
 ```SQL
-SELECT EXTRACT(MONTH FROM order_date) AS month, COUNT(*) AS order_count
-FROM Order
-GROUP BY month
-ORDER BY month;
+
+```
+```python
+avg_weight_by_category = Item.objects.values('category').annotate(avg_weight=Avg('weight'))
+```
+
+11. Find the top 5 items with the highest current stock percentage
+```SQL
+
+```
+```python
+top_stock_items = Item.objects.order_by('-inventory__stock_percentage')[:5]
+```
+
+12. Retrieve the count of items in each warehouse
+```SQL
+
+```
+```python
+items_count_by_warehouse = Item.objects.values('inventory__warehouse__name').annotate(item_count=Count('id'))
 ```
