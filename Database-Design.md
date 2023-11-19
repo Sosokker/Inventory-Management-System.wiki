@@ -14,12 +14,14 @@ We decide to use `Django with PostgreSQL` to implement this system.
 
 ## Conceptual Diagram
 
-<p align="center">
-    <img src="https://github.com/Sosokker/Inventory-Management-System/assets/22256420/4eb29652-7f10-4086-89b2-14f0e766b975" height="500"  />
-</p>
+![Database Inventory Management Conceptual](https://github.com/Sosokker/Inventory-Management-System/assets/22256420/9a831fae-fdbd-49a2-bdd1-da2b967c1921)
 
 ## ER Diagram
 
-<p align="center">
-    <img src="https://github.com/Sosokker/Inventory-Management-System/assets/22256420/b732b9a0-3549-467d-b075-9c03a9c0e307" height="500" />
-</p>
+![Database Inventory Management ER Diagram](https://github.com/Sosokker/Inventory-Management-System/assets/22256420/577c9692-b14a-4a90-a233-7df41d65965b)
+
+
+Final version (add category)
+
+![Database Inventory Management - Page 1](https://github.com/Sosokker/Inventory-Management-System/assets/22256420/b3270720-3bb0-4c17-b414-74aba63e242f)
+
